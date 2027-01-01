@@ -336,7 +336,7 @@ function inject (bot) {
     return result.map(function (point) {
       const faceBlock = bot.blockAt(point.offset(0, 1, 0))
       let water = 0
-      if (faceBlock.type === 0x08 || faceBlock.type === 0x09) {
+      if (faceBlock && (faceBlock.type === 0x08 || faceBlock.type === 0x09)) {
         water = node.water + 1
       }
       return new Node(point, water)
@@ -346,7 +346,9 @@ function inject (bot) {
   }
 
   function isSafe (block) {
-    return block.boundingBox === 'empty' &&
+    return block !== null &&
+      block !== undefined &&
+      block.boundingBox === 'empty' &&
       !bot.navigate.blocksToAvoid[block.type]
   }
 }
