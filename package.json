@@ -8,7 +8,7 @@
     "standard": "^17.0.0"
   },
   "scripts": {
-    "test": "npm run lint",
+    "test": "npm run lint && node test/unloaded.test.js",
     "lint": "standard",
     "fix": "standard --fix"
   },
